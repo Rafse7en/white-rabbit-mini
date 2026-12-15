@@ -49,15 +49,18 @@ try {
   await o.eval(`[...document.querySelectorAll('button,a,[role=tab]')].find(e=>/^providers$/i.test(e.textContent.trim()))?.click()`); await sleep(800)
 
   for (const pid of ['lm', 'oc']) {
-    const before = await o.eval(`document.querySelector('datalist#models-${pid}')?.children.length ?? -1`)
-    // click this provider's "List models" button: it sits in the same <li> as its datalist
-    const clicked = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');const li=dl?.closest('li');const b=li&&[...li.querySelectorAll('button')].find(x=>/list models/i.test(x.textContent));b?.click();return !!b})()`)
-    check(`provider ${pid}: List models button found and clicked`, clicked, `datalist children before: ${before}`)
+    const before = await o.eval(`(()=>{const w=[...document.querySelectorAll('.wr-model-wrap')].find(x=>x.closest('li')?.querySelector('datalist#models-${pid}')||x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));return w?0:-1})()`)
+    // click this provider's "List models" button (same <li> as its model input)
+    const clicked = await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));const li=inp?.closest('li');const b=li&&[...li.querySelectorAll('button')].find(x=>/list models/i.test(x.textContent));b?.click();return !!b})()`)
+    check(`provider ${pid}: List models button found and clicked`, clicked)
     await sleep(1500)
-    const after = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');return dl?{count:dl.children.length,values:[...dl.children].map(c=>c.value),texts:[...dl.children].map(c=>c.textContent),labels:[...dl.children].map(c=>c.label)}:null})()`)
-    check(`provider ${pid}: datalist populated after List models`, !!after && after.count === MODELS.length, JSON.stringify(after))
-    check(`provider ${pid}: options carry label and text`, !!after && after.texts.every(t=>t) && after.labels.every(t=>t), JSON.stringify(after?.labels))
-    const status = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');return dl?.closest('li')?.innerText.replace(/\\s+/g,' ').slice(0,200) ?? ''})()`)
+    const list = await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));const wrap=inp?.closest('.wr-model-wrap');const items=wrap?[...wrap.querySelectorAll('.wr-model-item')].map(d=>d.textContent):[];return {items, datalist: !!inp?.closest('li')?.querySelector('datalist')}})()`)
+    check(`provider ${pid}: custom dropdown lists the models`, !!list && list.items.length === MODELS.length && MODELS.every(m=>list.items.includes(m)), JSON.stringify(list))
+    check(`provider ${pid}: native datalist is gone`, !!list && !list.datalist, '')
+    await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));const item=inp?.closest('.wr-model-wrap')?.querySelector('.wr-model-item');item?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true}));return true})()`); await sleep(500)
+    const filled = await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));return inp?.value ?? ''})()`)
+    check(`provider ${pid}: choosing a suggestion fills the input`, filled === MODELS[0], `input value: ${filled}`)
+    const status = await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));return inp?.closest('li')?.innerText.replace(/\\s+/g,' ').slice(0,200) ?? ''})()`)
     console.log(`   status text: ${status}`)
   }
   const thrown = o.events.filter(e => e.method === 'Runtime.exceptionThrown')

@@ -172,3 +172,18 @@ tests/repro-dropdown.mjs now asserts label and text on every option (8/8). Unit 
 worker-load 4/4, delete-all repro 4/4. Hypothesis until Rafael's Brave retest confirms
 the popup paints; if it does not, the native datalist gets replaced with a custom
 dropdown rather than further bundle patches.
+
+## Addendum 6 (2026-12-15): native datalist replaced with a custom dropdown
+
+The Addendum 5 label/text patch did not make the popup paint in Rafael's Brave, so
+the native datalist is removed entirely. The model-name field now renders its own
+suggestion list in the page: same data (listed models, plus hidden ones when Show all
+is on), substring filtering as you type, click a suggestion to fill the field, Enter
+and the Add button unchanged. The list opens while the field is focused (CSS
+:focus-within, no extra state), is styled with the app's own theme variables, and has
+no dependence on any browser's native datalist popup, which is the component that was
+failing. Research note: datalist popup behavior and filtering are browser-controlled
+and unstyleable, and Brave has a long history of datalist quirks; a custom combobox
+is the standard definitive answer. tests/repro-dropdown.mjs rewritten for the custom
+list: 10/10 (lists render, selection fills the input, no datalist remains, no page
+errors). Unit 23/23, worker-load 4/4, delete-all repro 4/4.
