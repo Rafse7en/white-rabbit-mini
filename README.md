@@ -159,6 +159,7 @@ Built on the foundation of the Nanobrowser project. This independent customizati
 - **GitHub Issues**: Report bugs and request features
 - **GitHub Stars**: Support the project by starring the repository
 - **Feedback**: Your input helps make WHITE RABBIT MINI better for everyone
+- **Email**: Limited support is available at [contact@cybersalazar.com](mailto:contact@cybersalazar.com). White Rabbit Mini is a small-team product, so replies may take a few days; GitHub Issues is the faster route for bugs.
 
 ## 📄 Changelog
 

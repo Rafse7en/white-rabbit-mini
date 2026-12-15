@@ -134,3 +134,7 @@ Found by Rafael from the panel screenshot after the first upload: every GitHub l
 ## Addendum 2, 2026-12-15: in-app website links pointed at the old Netlify host
 
 Found the same way, on Rafael's instruction to make sure the extension links to cybersalazar.com: the app carried `cyber-salazar-enterprises.netlify.app` in 5 places and cybersalazar.com in none: the OpenRouter HTTP-Referer header (background.js and chunks/BrowserFeaturesCard), the links chunk's base-URL helper, and the options page's site constant and its displayed link (2). All 5 now read cybersalazar.com; zero netlify references remain in the code. Suites re-run: 27/27 pass.
+
+## Addendum 3, 2026-12-15: pointer sweep and support contact
+
+Full sweep for remaining placeholder pointers (emails, docs URLs, support references, placeholder domains). Findings: no email address existed anywhere in the shipped code; the `example.com` hits in background.js are a URL-parsing utility using it as a dummy base, never user-facing; the `placeholder` hits are input attributes; no separate docs URL exists beyond this README. Per Rafael's instruction, the README Support & Community section now states that support is limited and gives contact@cybersalazar.com. Still owed at source level: the in-app equivalent (a support line in the options About page), since the shipped HTML files are empty JS shells and the About page is rendered from the minified options chunk; injecting UI into it from the built tree is not safe surgery.
