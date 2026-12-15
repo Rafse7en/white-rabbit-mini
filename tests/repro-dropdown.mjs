@@ -63,6 +63,14 @@ try {
     const status = await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('${pid}'==='lm'?'LM Studio':'Cloud Mock'));return inp?.closest('li')?.innerText.replace(/\\s+/g,' ').slice(0,200) ?? ''})()`)
     console.log(`   status text: ${status}`)
   }
+  // flip-up behavior: field near the viewport bottom must open the list upward
+  await o.send('Emulation.setDeviceMetricsOverride', {width: 900, height: 420, deviceScaleFactor: 1, mobile: false})
+  await sleep(300)
+  const flipped = await o.eval(`(()=>{const inp=[...document.querySelectorAll('.wr-model-wrap input')].find(x=>x.closest('li')?.innerText.includes('LM Studio'));inp?.scrollIntoView({block:'end'});inp?.focus();inp?.dispatchEvent(new FocusEvent('focusin',{bubbles:true}));const w=inp?.closest('.wr-model-wrap');const list=w?.querySelector('.wr-model-list');const lr=list?.getBoundingClientRect();const ir=inp?.getBoundingClientRect();return {up: !!w?.classList.contains('wr-up'), listAboveInput: !!lr && !!ir && lr.bottom <= ir.top + 2, cssRule: [...document.querySelectorAll('style')].some(s=>s.textContent.includes('.wr-up')), focused: document.activeElement===inp, bottom: ir?.bottom, ih: window.innerHeight}})()`)
+  check('flip-up: wr-up class applied near viewport bottom', !!flipped && flipped.up === true, JSON.stringify(flipped))
+  check('flip-up: list renders above the field', !!flipped && flipped.listAboveInput === true, JSON.stringify(flipped))
+  check('flip-up: CSS rule present', !!flipped && flipped.cssRule === true, '')
+  await o.send('Emulation.clearDeviceMetricsOverride', {})
   const thrown = o.events.filter(e => e.method === 'Runtime.exceptionThrown')
   check('no uncaught errors on the settings page', !thrown.length, thrown.map(e => e.params.exceptionDetails.exception?.description?.split('\n')[0]).join(' | '))
 } catch (error) {

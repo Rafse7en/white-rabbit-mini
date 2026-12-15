@@ -187,3 +187,12 @@ and unstyleable, and Brave has a long history of datalist quirks; a custom combo
 is the standard definitive answer. tests/repro-dropdown.mjs rewritten for the custom
 list: 10/10 (lists render, selection fills the input, no datalist remains, no page
 errors). Unit 23/23, worker-load 4/4, delete-all repro 4/4.
+
+## Addendum 7 (2026-12-15): dropdown flips up near the window bottom
+
+Rafael's screenshot of the working custom dropdown showed the list running off the
+bottom of the window when the model field sits low on the screen. The field now
+measures the space below it on focus: with less than ~248px remaining, the list
+opens upward instead. Verified in tests/repro-dropdown.mjs (13/13): with the field
+at the very bottom of a short viewport, the flip class applies and the list's
+geometry lands above the field. Unit 23/23, worker-load 4/4, delete-all 4/4.
