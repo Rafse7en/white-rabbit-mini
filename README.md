@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="brand/white-rabbit-symbol.png" alt="White Rabbit symbol" width="220">
+</p>
+<p align="center">
+  <img src="brand/white-rabbit-text-logo.png" alt="WHITE RABBIT" width="560">
+</p>
+
 # WHITE RABBIT MINI
 
 A fast, privacy-focused AI agent extension for Chrome/Brave that works directly in your browser. Built on the DevTools Protocol for reliable page control, with a minimalist interface and full transparency.
@@ -14,11 +21,18 @@ A fast, privacy-focused AI agent extension for Chrome/Brave that works directly 
 
 ## ✨ Features
 
-- **Inline Composer**: A floating rabbit icon that stays with you across pages
-- **Optional Companion**: The rabbit is an extra, not a requirement: it can be turned off entirely in settings
+Most browser agents are a chat box wired to an API. White Rabbit Mini is a harness: the machinery around the model that keeps it running when providers throttle, contexts overflow, and connections drop.
+
+- **Rate Governor**: Learns each provider's real limits as it works, paces requests to stay under them, and explains its waits in plain language instead of dying on a 429
+- **Circuit Breaker**: When a provider goes down, the breaker opens, requests pause with a clear "paused" refusal, and a trial call probes for recovery instead of hammering a dead endpoint
+- **Context Budgeting**: Tracks the model's context window, prunes old tool output first, and keeps long sessions inside the limit instead of truncating blindly
+- **Offline Queue**: Tasks queued with no connection drain in order when connectivity returns, each with its own timeout and error path
+- **Local or Cloud, Your Call**: OpenAI, Anthropic, Google, OpenRouter, DeepSeek, xAI, plus fully local models through Ollama and LM Studio, switchable per task
+- **No Telemetry**: No analytics, no phone-home; the analytics pipeline is disabled in the build itself, not just in settings. Keys and conversations stay in local storage on your machine
 - **Browser Control**: Uses Chrome's DevTools Protocol for fast, reliable page interaction
 - **Full Transparency**: See every action, every step, every API call
-- **Privacy-First**: All API keys stored locally; data never leaves your browser
+- **Inline Composer**: A floating rabbit icon that stays with you across pages
+- **Optional Companion**: The rabbit is an extra, not a requirement: it can be turned off entirely in settings
 - **Smart Handover**: Payments, passwords, and sensitive actions always require your approval
 - **Auto Mode**: Let the agent submit, send, and upload without asking (safely)
 - **Voice Input**: Talk instead of type using OpenAI or Gemini voice models
@@ -199,4 +213,17 @@ Built on the foundation of the Nanobrowser project. This independent customizati
 
 **Made with ❤️ by the WHITE RABBIT MINI team**
 
-[Website](https://cyber-salazar-enterprises.netlify.app/) | [Star us on GitHub](https://github.com/Rafse7en/white-rabbit-mini) | [Read the full documentation](https://github.com/Rafse7en/white-rabbit-mini/blob/main/README.md)
+## The White Rabbit Family
+
+White Rabbit Mini is one of three White Rabbit applications from CyberSage Technologies. The burrow goes deeper:
+
+<p align="center">
+  <img src="brand/white-rabbit-agent-matrix.png" alt="White Rabbit Agent Matrix, a shared space for local intelligence" width="720">
+</p>
+<p align="center">
+  <img src="brand/agent-matrix-wake-up.png" alt="Wake up. Follow the white rabbit." width="560">
+</p>
+
+The full lineup lives at [cybersalazar.com](https://cybersalazar.com).
+
+[Website](https://cybersalazar.com) | [Star us on GitHub](https://github.com/Rafse7en/white-rabbit-mini) | [Read the full documentation](https://github.com/Rafse7en/white-rabbit-mini/blob/main/README.md)
