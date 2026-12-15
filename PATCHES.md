@@ -126,3 +126,7 @@ The GitHub footer link was deliberately not touched; it changes at upload.
   add the same Zod validation the provider payloads get, in source.
 - Storage quota handling: no `getBytesInUse`/quota-error branch exists; session
   journal persistence failures are swallowed. Source-level work.
+
+## Addendum, 2026-12-15: in-app GitHub links pointed at a phantom repo
+
+Found by Rafael from the panel screenshot after the first upload: every GitHub link inside the app pointed at `github.com/WhiteRabbitMini/WhiteRabbitMini`, an organization/repo that is not his. 12 occurrences patched to `github.com/Rafse7en/white-rabbit-mini`: 7 in background.js, 2 in chunks/sidepanel-D_P8j7Ad.js (including the repo URL constant behind the "Star us on GitHub" chip), and 1 each in the en/zh_CN/zh_TW starter-prompt chunks where the star prompt embeds the URL. Unit + worker-load suites re-run after the patch: 27/27 pass.

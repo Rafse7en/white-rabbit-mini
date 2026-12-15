@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="brand/white-rabbit-symbol.png" alt="White Rabbit symbol" width="220">
+</p>
+<p align="center">
+  <img src="brand/white-rabbit-text-logo.png" alt="WHITE RABBIT" width="560">
+</p>
+
 # WHITE RABBIT MINI
 
 A fast, privacy-focused AI agent extension for Chrome/Brave that works directly in your browser. Built on the DevTools Protocol for reliable page control, with a minimalist interface and full transparency.
@@ -32,6 +39,13 @@ Most browser agents are a chat box wired to an API. White Rabbit Mini is a harne
 - **Muse Integration**: Open Meta's Muse agent in a small window (no API key needed)
 - **Shortcuts**: Type `/` to run saved prompts
 - **Themes**: Light, dark, or Matrix-inspired color schemes
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="screenshots/mini-panel-home.png" alt="White Rabbit Mini panel" width="320">
+  <img src="screenshots/mini-settings.png" alt="White Rabbit Mini settings" width="560">
+</p>
 
 ## 📖 How It Works
 
