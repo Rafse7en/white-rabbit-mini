@@ -21,7 +21,7 @@ A fast, privacy-focused AI agent extension for Chrome/Brave that works directly 
 
 ## ✨ Features
 
-Most browser agents are a chat box wired to an API. White Rabbit Mini is a harness: the machinery around the model that keeps it running when providers throttle, contexts overflow, and connections drop.
+White Rabbit Mini is minimal by design: an extension, a composer, a rabbit. The engineering sits underneath, in the machinery that keeps the agent running when providers throttle, contexts overflow, and connections drop.
 
 - **Rate Governor**: Learns each provider's real limits as it works, paces requests to stay under them, and explains its waits in plain language instead of dying on a 429
 - **Circuit Breaker**: When a provider goes down, the breaker opens, requests pause with a clear "paused" refusal, and a trial call probes for recovery instead of hammering a dead endpoint
