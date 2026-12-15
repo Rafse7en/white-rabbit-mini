@@ -130,3 +130,7 @@ The GitHub footer link was deliberately not touched; it changes at upload.
 ## Addendum, 2026-12-15: in-app GitHub links pointed at a phantom repo
 
 Found by Rafael from the panel screenshot after the first upload: every GitHub link inside the app pointed at `github.com/WhiteRabbitMini/WhiteRabbitMini`, an organization/repo that is not his. 12 occurrences patched to `github.com/Rafse7en/white-rabbit-mini`: 7 in background.js, 2 in chunks/sidepanel-D_P8j7Ad.js (including the repo URL constant behind the "Star us on GitHub" chip), and 1 each in the en/zh_CN/zh_TW starter-prompt chunks where the star prompt embeds the URL. Unit + worker-load suites re-run after the patch: 27/27 pass.
+
+## Addendum 2, 2026-12-15: in-app website links pointed at the old Netlify host
+
+Found the same way, on Rafael's instruction to make sure the extension links to cybersalazar.com: the app carried `cyber-salazar-enterprises.netlify.app` in 5 places and cybersalazar.com in none: the OpenRouter HTTP-Referer header (background.js and chunks/BrowserFeaturesCard), the links chunk's base-URL helper, and the options page's site constant and its displayed link (2). All 5 now read cybersalazar.com; zero netlify references remain in the code. Suites re-run: 27/27 pass.
