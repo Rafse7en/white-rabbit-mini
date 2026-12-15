@@ -54,8 +54,9 @@ try {
     const clicked = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');const li=dl?.closest('li');const b=li&&[...li.querySelectorAll('button')].find(x=>/list models/i.test(x.textContent));b?.click();return !!b})()`)
     check(`provider ${pid}: List models button found and clicked`, clicked, `datalist children before: ${before}`)
     await sleep(1500)
-    const after = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');return dl?{count:dl.children.length,values:[...dl.children].map(c=>c.value)}:null})()`)
+    const after = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');return dl?{count:dl.children.length,values:[...dl.children].map(c=>c.value),texts:[...dl.children].map(c=>c.textContent),labels:[...dl.children].map(c=>c.label)}:null})()`)
     check(`provider ${pid}: datalist populated after List models`, !!after && after.count === MODELS.length, JSON.stringify(after))
+    check(`provider ${pid}: options carry label and text`, !!after && after.texts.every(t=>t) && after.labels.every(t=>t), JSON.stringify(after?.labels))
     const status = await o.eval(`(()=>{const dl=document.querySelector('datalist#models-${pid}');return dl?.closest('li')?.innerText.replace(/\\s+/g,' ').slice(0,200) ?? ''})()`)
     console.log(`   status text: ${status}`)
   }

@@ -157,3 +157,18 @@ other pages still cannot invoke it. Verified by a new regression test,
 `tests/repro-delete-all.mjs`, run against both the plain and `#/data` page URLs: the
 handler answers `{ok:true}` and `nb.keys`/`nb.providers` are removed in both. A second
 test, `tests/repro-dropdown.mjs`, covers the provider List models → datalist flow.
+
+## Addendum 5 (2026-12-15): model dropdown options get label and text content
+
+Rafael's retest on the current build confirmed delete-everything fixed (Addendum 4)
+and the model dropdown still not displaying in Brave, with the status reading
+"29 of 70 models listed": the fetch, classification, and datalist population were all
+working; the native datalist popup was not painting. The options were created with a
+value only (the JSX call's third argument is the React key, not children), leaving
+each option with no label and no text content, the one nonstandard part of the markup.
+Patch: options are now created as {value, label, children} so every option carries a
+label and text as well as its value, the form browsers are documented to display.
+tests/repro-dropdown.mjs now asserts label and text on every option (8/8). Unit 23/23,
+worker-load 4/4, delete-all repro 4/4. Hypothesis until Rafael's Brave retest confirms
+the popup paints; if it does not, the native datalist gets replaced with a custom
+dropdown rather than further bundle patches.
