@@ -138,3 +138,22 @@ Found the same way, on Rafael's instruction to make sure the extension links to 
 ## Addendum 3, 2026-12-15: pointer sweep and support contact
 
 Full sweep for remaining placeholder pointers (emails, docs URLs, support references, placeholder domains). Findings: no email address existed anywhere in the shipped code; the `example.com` hits in background.js are a URL-parsing utility using it as a dummy base, never user-facing; the `placeholder` hits are input attributes; no separate docs URL exists beyond this README. Per Rafael's instruction, the README Support & Community section now states that support is limited and gives contact@cybersalazar.com. Still owed at source level: the in-app equivalent (a support line in the options About page), since the shipped HTML files are empty JS shells and the About page is rendered from the minified options chunk; injecting UI into it from the built tree is not safe surgery.
+
+## Addendum 4 (2026-12-15, hands-on regression): delete-everything silently did nothing
+
+Rafael's hands-on test found that Settings → Delete everything reported success but
+deleted nothing; his API keys survived. Root cause was Vera's own Addendum-era security
+patch (item B2): the `nb.data` handler required `sender.url` to equal
+`chrome.runtime.getURL("options.html")` exactly. The settings app is hash-routed, so by
+the time the user is on the Data section the page URL is `options.html#/data` and
+`sender.url` carries the hash. The strict equality failed, the handler never ran, the
+message resolved `undefined`, and the settings UI shows its done state on any
+resolution, so the failure was silent. The `deleteAll()` implementation itself was
+correct (it removes `nb.keys` explicitly) but unreachable.
+
+Fix: the handler now also accepts the options page URL with a `#` or `?` suffix (same
+page, in-app navigation); the `sender.id` check is unchanged, so content scripts and
+other pages still cannot invoke it. Verified by a new regression test,
+`tests/repro-delete-all.mjs`, run against both the plain and `#/data` page URLs: the
+handler answers `{ok:true}` and `nb.keys`/`nb.providers` are removed in both. A second
+test, `tests/repro-dropdown.mjs`, covers the provider List models → datalist flow.
