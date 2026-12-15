@@ -1,0 +1,17 @@
+{
+  "actionTitle": {
+    "message": "Open WHITE RABBIT MINI"
+  },
+  "commandOpenPanel": {
+    "message": "Open the WHITE RABBIT MINI panel"
+  },
+  "extDescription": {
+    "message": "An AI agent that works in your browser, in a side panel beside the page"
+  },
+  "extName": {
+    "message": "WHITE RABBIT MINI"
+  },
+  "menuAskAboutSelection": {
+    "message": "Ask WHITE RABBIT MINI about this"
+  }
+}

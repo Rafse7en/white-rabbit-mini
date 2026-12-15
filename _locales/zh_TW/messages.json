@@ -1,0 +1,17 @@
+{
+  "actionTitle": {
+    "message": "開啟 WHITE RABBIT MINI"
+  },
+  "commandOpenPanel": {
+    "message": "開啟 WHITE RABBIT MINI 側邊面板"
+  },
+  "extDescription": {
+    "message": "在你的瀏覽器中工作的 AI 代理程式，位於頁面旁的側邊面板中"
+  },
+  "extName": {
+    "message": "WHITE RABBIT MINI"
+  },
+  "menuAskAboutSelection": {
+    "message": "向 WHITE RABBIT MINI 詢問這段內容"
+  }
+}

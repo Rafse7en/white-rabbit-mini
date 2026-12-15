@@ -1,0 +1,82 @@
+{
+  "action": {
+    "default_icon": "icon-32.png",
+    "default_title": "__MSG_actionTitle__"
+  },
+  "background": {
+    "service_worker": "mini-worker.js",
+    "type": "module"
+  },
+  "commands": {
+    "open-muse": {
+      "description": "Open the Muse (muse.ai) panel",
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      }
+    },
+    "open-panel": {
+      "description": "__MSG_commandOpenPanel__",
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "mini/companion.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "128": "icon-128.png",
+    "32": "icon-32.png"
+  },
+  "manifest_version": 3,
+  "minimum_chrome_version": "125",
+  "name": "WHITE RABBIT MINI",
+  "optional_permissions": [
+    "tabGroups",
+    "notifications",
+    "downloads",
+    "downloads.open"
+  ],
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options.html"
+  },
+  "permissions": [
+    "debugger",
+    "tabs",
+    "sidePanel",
+    "storage",
+    "webNavigation",
+    "unlimitedStorage",
+    "alarms",
+    "offscreen",
+    "contextMenus",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "version": "1.9.0",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "resources": [
+        "mini/sprites.png"
+      ]
+    }
+  ]
+}

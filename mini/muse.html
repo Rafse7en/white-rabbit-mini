@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse · WHITE RABBIT MINI</title>
+  <link rel="icon" href="/icon-32.png">
+  <style>
+    :root {color-scheme:dark;--bg:#08190f;--fg:#d5ffdd;--muted:#96b99e;--line:#37714c;--accent:#94f9ad;--warn:#ffd38a}
+    * {box-sizing:border-box}
+    html,body {margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 "Cascadia Code",Consolas,monospace}
+    body {display:flex;flex-direction:column}
+    header {display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+    header strong {color:var(--accent);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    button {font:inherit;color:#abf3bc;background:none;border:1px solid transparent;border-radius:5px;padding:3px 7px;cursor:pointer}
+    button:hover {border-color:var(--line)}
+    button:focus-visible {outline:2px solid #85ed9f}
+    #notice {padding:8px 10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+    #notice[hidden] {display:none}
+    #notice b {color:var(--warn)}
+    main {flex:1;position:relative;min-height:0}
+    iframe {position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+    #loading {position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}
+    #loading[hidden] {display:none}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Muse</strong>
+    <button type="button" id="reload" title="Reload Muse">↻</button>
+    <button type="button" id="signin" title="Open muse.ai in a normal tab (sign in there)">Open in tab</button>
+    <button type="button" id="tips" title="Help" aria-expanded="false">?</button>
+  </header>
+  <div id="notice" role="note" hidden>
+    <b>Signed out or blank?</b> Sign in at muse.ai in a normal tab with <em>Open in tab</em>, then press ↻.
+    Muse carries out browser actions through its own Muse extension, so keep that installed if you want the agent to drive tabs.
+  </div>
+  <main>
+    <div id="loading">Loading Muse…</div>
+  </main>
+  <script type="module" src="muse.js"></script>
+</body>
+</html>

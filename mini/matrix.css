@@ -1,0 +1,57 @@
+:root {
+  --nb-canvas: 226 237 226; --nb-bg: 248 252 246; --nb-fg: 15 42 28;
+  --nb-muted: 69 97 77; --nb-border: 155 182 159; --nb-surface: 211 232 212;
+  --nb-accent: 18 110 65; --nb-accent-strong: 11 86 48; --nb-sky: 42 151 84;
+  --nb-link: 13 105 61; --nb-shadow: 23 68 41;
+}
+:root.dark {
+  --nb-canvas: 4 12 8; --nb-bg: 10 24 16; --nb-fg: 223 249 227;
+  --nb-muted: 145 177 151; --nb-border: 43 76 52; --nb-surface: 21 48 31;
+  --nb-accent: 31 135 76; --nb-accent-strong: 40 155 87; --nb-sky: 99 247 151;
+  --nb-link: 117 244 157; --nb-shadow: 0 12 5;
+}
+body {font-family: "Cascadia Code",Consolas,monospace}
+.nb-answer {font-family: "Segoe UI",sans-serif}
+.rabbit-card {margin-top:1.5rem;padding:1.5rem;border:1px solid rgb(var(--nb-border));border-radius:.75rem;background:rgb(var(--nb-bg))}
+.rabbit-card label {display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer}
+.rabbit-card strong,.rabbit-card small {display:block}
+.rabbit-card small {margin-top:.3rem;color:rgb(var(--nb-muted));font-size:.875rem}
+.rabbit-card input {width:1.25rem;height:1.25rem}
+.rabbit-card .rabbit-row {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.rabbit-danger {flex:none;padding:.5rem 1rem;border:1px solid rgb(220 38 38);border-radius:.5rem;color:rgb(220 38 38);background:transparent;font-weight:600;cursor:pointer}
+.rabbit-danger:hover:not(:disabled) {background:rgb(220 38 38);color:#fff}
+.rabbit-danger:disabled {opacity:.6;cursor:wait}
+
+/* Two offset glyph fields keep a steady vertical drift behind the interface. */
+/* Each field is its own layer that slides with transform, which the compositor moves without repainting.
+   (Animating background-position repainted the whole panel, text included, every frame: ~40% of a core idle.) */
+.nb-wave,.dark .nb-wave,.nb-start,.dark .nb-start,.nb-field,.dark .nb-field,
+body:has(#nb-composer-input) #app-container > div:first-child {
+  position:relative;isolation:isolate;overflow:clip;
+  background-image:linear-gradient(135deg,rgb(var(--nb-surface) / .5),rgb(var(--nb-canvas)) 70%);
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.nb-wave::before,.nb-start::before,.nb-field::before,body:has(#nb-composer-input) #app-container > div:first-child::before,
+.nb-wave::after,.nb-start::after,.nb-field::after,body:has(#nb-composer-input) #app-container > div:first-child::after {
+  content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+  background:url(rain.png) repeat;will-change:transform;
+}
+.nb-wave::before,.nb-start::before,.nb-field::before,body:has(#nb-composer-input) #app-container > div:first-child::before {
+  top:-640px;background-size:320px 320px;animation:rabbit-rain-near 24s steps(360) infinite;
+}
+.nb-wave::after,.nb-start::after,.nb-field::after,body:has(#nb-composer-input) #app-container > div:first-child::after {
+  top:-240px;background-size:240px 240px;background-position:97px 0;animation:rabbit-rain-far 24s steps(360) infinite;
+}
+@keyframes rabbit-rain-near {from {transform:translateY(0)} to {transform:translateY(640px)}}
+@keyframes rabbit-rain-far {from {transform:translateY(0)} to {transform:translateY(240px)}}
+@media(prefers-reduced-motion:reduce) {
+  .nb-wave::before,.nb-start::before,.nb-field::before,body:has(#nb-composer-input) #app-container > div:first-child::before,
+  .nb-wave::after,.nb-start::after,.nb-field::after,body:has(#nb-composer-input) #app-container > div:first-child::after {animation:none!important}
+}
+
+#rabbit-compact {flex-shrink:0;padding:.25rem .4rem;border-radius:.5rem;font-size:.7rem;line-height:1;white-space:nowrap;color:rgb(var(--nb-muted))}
+#rabbit-compact:hover {background:rgb(var(--nb-surface));color:rgb(var(--nb-fg))}
+#rabbit-compact:focus-visible {outline:2px solid rgb(var(--nb-accent))}
+#rabbit-compact[data-level=high] {color:#b7791f}
+#rabbit-compact[data-level=full] {color:#d64545}
