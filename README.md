@@ -1,10 +1,3 @@
-<p align="center">
-  <img src="brand/white-rabbit-symbol.png" alt="White Rabbit symbol" width="220">
-</p>
-<p align="center">
-  <img src="brand/white-rabbit-text-logo.png" alt="WHITE RABBIT" width="560">
-</p>
-
 # WHITE RABBIT MINI
 
 A fast, privacy-focused AI agent extension for Chrome/Brave that works directly in your browser. Built on the DevTools Protocol for reliable page control, with a minimalist interface and full transparency.
@@ -212,18 +205,5 @@ Built on the foundation of the Nanobrowser project. This independent customizati
 ---
 
 **Made with ❤️ by the WHITE RABBIT MINI team**
-
-## The White Rabbit Family
-
-White Rabbit Mini is one of three White Rabbit applications from CyberSage Technologies. The burrow goes deeper:
-
-<p align="center">
-  <img src="brand/white-rabbit-agent-matrix.png" alt="White Rabbit Agent Matrix, a shared space for local intelligence" width="720">
-</p>
-<p align="center">
-  <img src="brand/agent-matrix-wake-up.png" alt="Wake up. Follow the white rabbit." width="560">
-</p>
-
-The full lineup lives at [cybersalazar.com](https://cybersalazar.com).
 
 [Website](https://cybersalazar.com) | [Star us on GitHub](https://github.com/Rafse7en/white-rabbit-mini) | [Read the full documentation](https://github.com/Rafse7en/white-rabbit-mini/blob/main/README.md)
