@@ -11,7 +11,7 @@ A fast, privacy-focused AI agent extension for Chrome/Brave that works directly 
 
 ## 🚀 Quick Start
 
-1. **Install**: In Brave, open `brave://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this folder. Keep the folder in place while using the extension.
+1. **Install**: [White Rabbit Mini v1.9.0 on the Chrome Web Store](https://chromewebstore.google.com/detail/dneiibdjbjlmbocfddafadlkpbaidlnk). Manual alternative: download this repo, open `brave://extensions` (or `chrome://extensions`), enable **Developer mode**, choose **Load unpacked**, and select the folder. Keep the folder in place while using the extension.
 
 2. **Refresh**: Refresh any webpages that were already open during installation.
 
