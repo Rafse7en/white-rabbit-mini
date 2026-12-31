@@ -9,6 +9,18 @@
 
 A fast, privacy-focused AI agent extension for Chrome/Brave that works directly in your browser. Built on the DevTools Protocol for reliable page control, with a minimalist interface and full transparency.
 
+<div align="center">
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE.txt)
+[![Release](https://img.shields.io/github/v/release/Rafse7en/white-rabbit-mini)](https://github.com/Rafse7en/white-rabbit-mini/releases)
+[![validate](https://github.com/Rafse7en/white-rabbit-mini/actions/workflows/validate.yml/badge.svg)](https://github.com/Rafse7en/white-rabbit-mini/actions/workflows/validate.yml)
+
+**[Install v1.9.0 from the Chrome Web Store](https://chromewebstore.google.com/detail/dneiibdjbjlmbocfddafadlkpbaidlnk)** · [Download v1.9.0](https://github.com/Rafse7en/white-rabbit-mini/releases/tag/v1.9.0) · [cybersalazar.com](https://cybersalazar.com)
+
+Built by CyberSage Technologies.
+
+</div>
+
 ## 🚀 Quick Start
 
 1. **Install**: [White Rabbit Mini v1.9.0 on the Chrome Web Store](https://chromewebstore.google.com/detail/dneiibdjbjlmbocfddafadlkpbaidlnk). Manual alternative: download this repo, open `brave://extensions` (or `chrome://extensions`), enable **Developer mode**, choose **Load unpacked**, and select the folder. Keep the folder in place while using the extension.
